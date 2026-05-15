@@ -1,0 +1,19 @@
+apiVersion: kapro.io/v1alpha1
+kind: KaproBundle
+metadata:
+  name: checkout
+spec:
+  registries:
+    - name: platform
+      url: oci://registry.example.com/platform/charts
+      provider: generic
+      interval: 5m
+  components:
+    - name: checkout-api
+      version: "1.8.2"
+      repo: platform
+      targetNamespace: checkout
+  defaults:
+    timeout: 10m
+    retries: 3
+
