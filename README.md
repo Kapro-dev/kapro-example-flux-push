@@ -1,27 +1,18 @@
-# Kapro Example: Flux Push Mode
+# Deprecated: Kapro Flux Push Example
 
-This example shows a central platform pattern where the Kapro hub pushes a
-selected version into Flux-facing configuration on the target cluster.
+This repository is intentionally retired.
 
-```mermaid
-flowchart LR
-  Release[Kapro Release] --> Hub[Kapro hub]
-  Hub --> ResourceSet[Flux Operator ResourceSet input]
-  ResourceSet --> Flux[Flux reconciliation]
-  Flux --> Workload[Workloads]
-```
+Kapro's current public examples are Argo-first and use `PromotionSource`,
+`BackendProfile`, and observe-first brownfield adoption. The old contents of
+this repository used a retired bundle API and were deleted so users do not copy
+stale manifests.
 
-Use pull mode first unless your platform intentionally centralizes remote apply.
+Use these examples instead:
 
-## Apply
+- https://github.com/Kapro-dev/kapro-example-argo-pattern
+- https://github.com/Kapro-dev/kapro-example-hub-config
+- https://github.com/Kapro-dev/kapro-example-progressive-rollout
+- https://github.com/Kapro-dev/kapro-example-retail-fleet
 
-```bash
-kubectl apply -f clusters/
-kubectl apply -f bundles/
-kubectl apply -f pipelines/
-kubectl apply -f releases/
-```
-
-`flux-operator/` contains an illustrative ResourceSet shape for the object that
-push mode mutates.
-
+Flux examples can come back later when Flux parity is implemented against the
+new backend-neutral architecture.

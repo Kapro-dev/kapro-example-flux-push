@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-mapfile -t files < <(find clusters bundles pipelines releases flux-operator -type f \( -name "*.yaml" -o -name "*.yml" \) | sort)
+mapfile -t files < <(find . -path ./.git -prune -o -type f \( -name "*.yaml" -o -name "*.yml" \) -print | sort)
 
 ruby -e 'require "yaml"; ARGV.each { |file| YAML.load_stream(File.read(file)) }' "${files[@]}"
 
-echo "Flux push example YAML syntax parsed successfully."
+echo "Deprecated example YAML syntax parsed successfully."
